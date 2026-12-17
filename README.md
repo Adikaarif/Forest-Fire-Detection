@@ -1,6 +1,6 @@
 # Forest Fire Detection
 
-ForestWatch adalah aplikasi web lokal untuk mendeteksi indikasi api (`fire`) dan asap (`smoke`) dari kamera atau gambar JPG/PNG. Model deteksi objek YOLO26 Nano v3 dilatih melalui Roboflow dan menghasilkan kelas, skor keyakinan, serta koordinat kotak objek. Backend menjalankan inferensi di CPU menggunakan Roboflow Inference Models dan ONNX Runtime. Pemrosesan frame berlangsung di komputer pengguna.
+ForestWatch adalah aplikasi web lokal untuk mendeteksi indikasi api (`fire`) dan asap (`smoke`) dari kamera atau gambar JPG/PNG. Model deteksi objek sementara ini adalah YOLO26 Nano v3 dilatih melalui Roboflow dan menghasilkan kelas, skor keyakinan, serta koordinat kotak objek. Backend menjalankan inferensi di CPU menggunakan Roboflow Inference Models dan ONNX Runtime. Pemrosesan frame berlangsung di komputer pengguna.
 
 ## Arsitektur
 
