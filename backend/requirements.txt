@@ -1,0 +1,9 @@
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+python-dotenv==1.2.4
+opencv-python==5.1.0.95
+supervision==0.32.3
+inference-models==0.40.0
+pytest==9.2.0
+httpx==0.29.0

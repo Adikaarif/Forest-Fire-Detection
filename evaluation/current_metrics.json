@@ -1,0 +1,314 @@
+{
+  "method": {
+    "description": "Pembanding lokal pada dataset v2. Keterpisahan dari data latih model aktif belum diverifikasi.",
+    "confidence_threshold": 0.25,
+    "nms_iou": 0.5,
+    "confidence_source": "Dipilih dari split validation dengan memaksimalkan macro F1 pada IoU 0.50; threshold yang sama dipakai sekali pada test split.",
+    "iou_threshold": 0.5,
+    "matching": "One-to-one greedy per kelas, prediksi diurutkan confidence menurun, IoU >= 0.50. Tiap GT hanya boleh dipasangkan sekali.",
+    "preprocessing": "Sisi terpanjang gambar dibatasi 640 px (sama dengan MAX_FRAME_WIDTH aplikasi), aspect ratio dipertahankan. Model dipanggil dengan confidence floor 0.05 agar threshold tidak dibatasi filter bawaan model.",
+    "formulas": {
+      "precision": "TP / (TP + FP)",
+      "recall": "TP / (TP + FN)",
+      "f1": "2 * Precision * Recall / (Precision + Recall)",
+      "macro": "rata-rata tidak berbobot nilai per kelas",
+      "micro": "TP/FP/FN dijumlahkan seluruh kelas lebih dulu"
+    }
+  },
+  "before_nms": {
+    "per_class": {
+      "fire": {
+        "tp": 148,
+        "fp": 64,
+        "fn": 62,
+        "precision": 0.6981,
+        "recall": 0.7048,
+        "f1": 0.7014
+      },
+      "smoke": {
+        "tp": 97,
+        "fp": 41,
+        "fn": 23,
+        "precision": 0.7029,
+        "recall": 0.8083,
+        "f1": 0.7519
+      }
+    },
+    "macro": {
+      "precision": 0.7005,
+      "recall": 0.7566,
+      "f1": 0.7267
+    },
+    "micro": {
+      "tp": 245,
+      "fp": 105,
+      "fn": 85,
+      "precision": 0.7,
+      "recall": 0.7424,
+      "f1": 0.7206
+    },
+    "confusion_matrix": {
+      "rows": [
+        "fire",
+        "smoke",
+        "False Pos."
+      ],
+      "cols": [
+        "fire",
+        "smoke"
+      ],
+      "matrix": [
+        [
+          148,
+          3
+        ],
+        [
+          0,
+          97
+        ],
+        [
+          64,
+          38
+        ]
+      ],
+      "false_negative": {
+        "fire": 62,
+        "smoke": 23
+      }
+    },
+    "totals": {
+      "0": {
+        "tp": 148,
+        "fp": 64,
+        "fn": 62
+      },
+      "1": {
+        "tp": 97,
+        "fp": 41,
+        "fn": 23
+      }
+    }
+  },
+  "model": {
+    "name": "YOLO26 Nano",
+    "model_id": "adika-arif-hidayat/forest-fire-detection-j2lvr-3-yolo26n-t1",
+    "runtime": "Roboflow Inference Models / ONNX CPU"
+  },
+  "dataset": {
+    "name": "Dataset.v2i.yolo26",
+    "version": "2",
+    "split": "test",
+    "images": 157,
+    "ground_truth_boxes": {
+      "fire": 210,
+      "smoke": 120
+    }
+  },
+  "evaluator": {
+    "library": "supervision",
+    "version": "0.32.3",
+    "cross_check": {
+      "library": "supervision",
+      "version": "0.32.3",
+      "iou_threshold": 0.5,
+      "precision": {
+        "per_class": {
+          "fire": 0.7684,
+          "smoke": 0.8151
+        },
+        "macro": 0.7918
+      },
+      "recall": {
+        "per_class": {
+          "fire": 0.6952,
+          "smoke": 0.8083
+        },
+        "macro": 0.7518
+      },
+      "f1": {
+        "per_class": {
+          "fire": 0.73,
+          "smoke": 0.8117
+        },
+        "macro": 0.7709
+      }
+    }
+  },
+  "per_class": {
+    "fire": {
+      "tp": 146,
+      "fp": 44,
+      "fn": 64,
+      "precision": 0.7684,
+      "recall": 0.6952,
+      "f1": 0.73
+    },
+    "smoke": {
+      "tp": 97,
+      "fp": 22,
+      "fn": 23,
+      "precision": 0.8151,
+      "recall": 0.8083,
+      "f1": 0.8117
+    }
+  },
+  "macro": {
+    "precision": 0.7917,
+    "recall": 0.7518,
+    "f1": 0.7709
+  },
+  "micro": {
+    "tp": 243,
+    "fp": 66,
+    "fn": 87,
+    "precision": 0.7864,
+    "recall": 0.7364,
+    "f1": 0.7606
+  },
+  "confusion_matrix": {
+    "rows": [
+      "fire",
+      "smoke",
+      "False Pos."
+    ],
+    "cols": [
+      "fire",
+      "smoke"
+    ],
+    "matrix": [
+      [
+        146,
+        2
+      ],
+      [
+        0,
+        97
+      ],
+      [
+        44,
+        20
+      ]
+    ],
+    "false_negative": {
+      "fire": 64,
+      "smoke": 23
+    }
+  },
+  "validation": {
+    "split": "valid",
+    "images": 314,
+    "selected_threshold": 0.25,
+    "sweep": [
+      {
+        "threshold": 0.05,
+        "macro_f1": 0.7365,
+        "macro_precision": 0.6445,
+        "macro_recall": 0.8602
+      },
+      {
+        "threshold": 0.1,
+        "macro_f1": 0.7734,
+        "macro_precision": 0.7187,
+        "macro_recall": 0.8372
+      },
+      {
+        "threshold": 0.15,
+        "macro_f1": 0.7901,
+        "macro_precision": 0.7593,
+        "macro_recall": 0.8234
+      },
+      {
+        "threshold": 0.2,
+        "macro_f1": 0.794,
+        "macro_precision": 0.7812,
+        "macro_recall": 0.8073
+      },
+      {
+        "threshold": 0.25,
+        "macro_f1": 0.7966,
+        "macro_precision": 0.8109,
+        "macro_recall": 0.7828
+      },
+      {
+        "threshold": 0.3,
+        "macro_f1": 0.7907,
+        "macro_precision": 0.8372,
+        "macro_recall": 0.7492
+      },
+      {
+        "threshold": 0.35,
+        "macro_f1": 0.7793,
+        "macro_precision": 0.8453,
+        "macro_recall": 0.7228
+      },
+      {
+        "threshold": 0.4,
+        "macro_f1": 0.7728,
+        "macro_precision": 0.8663,
+        "macro_recall": 0.6974
+      },
+      {
+        "threshold": 0.45,
+        "macro_f1": 0.7646,
+        "macro_precision": 0.876,
+        "macro_recall": 0.6784
+      },
+      {
+        "threshold": 0.5,
+        "macro_f1": 0.7487,
+        "macro_precision": 0.8823,
+        "macro_recall": 0.6505
+      },
+      {
+        "threshold": 0.55,
+        "macro_f1": 0.7262,
+        "macro_precision": 0.9039,
+        "macro_recall": 0.6073
+      },
+      {
+        "threshold": 0.6,
+        "macro_f1": 0.7024,
+        "macro_precision": 0.9204,
+        "macro_recall": 0.5681
+      },
+      {
+        "threshold": 0.65,
+        "macro_f1": 0.6749,
+        "macro_precision": 0.9226,
+        "macro_recall": 0.5323
+      },
+      {
+        "threshold": 0.7,
+        "macro_f1": 0.6199,
+        "macro_precision": 0.9232,
+        "macro_recall": 0.4666
+      },
+      {
+        "threshold": 0.75,
+        "macro_f1": 0.5822,
+        "macro_precision": 0.9343,
+        "macro_recall": 0.4229
+      },
+      {
+        "threshold": 0.8,
+        "macro_f1": 0.5361,
+        "macro_precision": 0.9527,
+        "macro_recall": 0.3732
+      },
+      {
+        "threshold": 0.85,
+        "macro_f1": 0.4045,
+        "macro_precision": 0.9707,
+        "macro_recall": 0.2557
+      },
+      {
+        "threshold": 0.9,
+        "macro_f1": 0.2232,
+        "macro_precision": 0.9783,
+        "macro_recall": 0.1271
+      }
+    ]
+  },
+  "generated_at": "2026-12-16T20:56:35.072640+00:00",
+  "reproduce": "python evaluation/run_evaluation.py"
+}
